@@ -16,7 +16,7 @@ export interface RegexConfig {
 interface ConfigSetting { [filePattern: string]: string[]; }
 
 interface RegexConfigObj {
-	pattern: RegExp;
+	pattern: string;
 	rules: string[];
 }
 
@@ -34,21 +34,13 @@ export function transform(config: Config): RegexConfig {
 	for (const pattern in config.include) {
 		if (Object.prototype.hasOwnProperty.call(config.include, pattern)) {
 			const rules = config.include[pattern];
-			const regexpPattern = minimatch.makeRe(pattern);
-
-			if (!regexpPattern) throw new Error(`Invalid regexp patter ${pattern}`);
-
-			includes.push({ pattern: regexpPattern, rules });
+			includes.push({ pattern, rules });
 		}
 	}
 	for (const pattern in config.exclude) {
 		if (Object.prototype.hasOwnProperty.call(config.exclude, pattern)) {
 			const rules = config.exclude[pattern];
-			const regexpPattern = minimatch.makeRe(pattern);
-
-			if (!regexpPattern) throw new Error(`Invalid regexp patter ${pattern}`);
-
-			excludes.push({ pattern: regexpPattern, rules });
+			excludes.push({ pattern, rules });
 		}
 	}
 	return { include: includes, exclude: excludes };
@@ -73,7 +65,7 @@ export function matchConfig(fileName: string, ruleName: string, configObj: Regex
 	let matches: boolean = false;
 	const findMatch = (configSettings: RegexConfigObj[]) => {
 		for (const configSetting of configSettings) {
-			if (!fileName.match(configSetting.pattern)) continue;
+			if (!minimatch.minimatch(fileName, configSetting.pattern)) continue;
 			for (const rulePattern of configSetting.rules) {
 				if (rulePattern === "*" || rulePattern === ruleName) return true;
 			}
