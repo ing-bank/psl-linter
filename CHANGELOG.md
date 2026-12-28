@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.1.0] - 2026-05-21
+## [2.1.1] - 2026-12-29
+
+- Updated dependencies to the latest versions.
+
+## [2.1.0] - 2026-06-12
 
 ### Changed
 
@@ -103,7 +107,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - MethodParametersOnNewLine psl-lint rule
   - PropertyLiteralCase psl-lint rule
 
-[Unreleased]: https://github.com/ing-bank/psl-linter/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/ing-bank/psl-linter/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/ing-bank/psl-linter/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/ing-bank/psl-linter/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ing-bank/psl-linter/compare/3559ee427a52837baefcdb9b83cd3b97f8eb3324...v2.0.0
 <!--

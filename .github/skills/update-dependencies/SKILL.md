@@ -20,7 +20,7 @@ Uses `npm-check-updates` (`ncu`) to bump version ranges in `package.json` (inclu
 6. Update the Node.js version used in the workflows (`node-version`):
    - Use the latest **Active LTS** (even-numbered) release, never an odd-numbered "Current" release. Check https://nodejs.org/en/about/previous-releases or `https://nodejs.org/dist/index.json`.
    - Node in CI only runs the build, lint and tests; it does not determine the runtime of the shipped code. VS Code extensions run on the Node bundled with VS Code's Electron, so there is no hard dependency between the CI Node version and VS Code.
-   - Keep `@types/node` on the major of the **oldest runtime consumers support** (the Node bundled with the minimum `engines.vscode` of the consuming extension, or `engines.node` in `package.json`), not necessarily the CI Node version. Never use APIs newer than that runtime. If unsure, ask the user.
+   - Keep `@types/node` on the major of the **oldest runtime consumers support** (`engines.node` in `package.json`), not necessarily the CI Node version. Never use APIs newer than that runtime. If unsure, ask the user.
    - Keep all workflows on the same Node version.
 7. Verify: `npm run lint && npm test && npm run compile`
 8. If something fails:
@@ -28,5 +28,7 @@ Uses `npm-check-updates` (`ncu`) to bump version ranges in `package.json` (inclu
    - If a fix is not reasonable, hold that package back (`git checkout package.json package-lock.json`, then rerun `npx npm-check-updates -u --reject <pkg>` and `npm install`) and report it.
    - Peer dependency conflicts (e.g. `typescript` newer than `typescript-eslint` supports, `@eslint/js` newer than `eslint`) mean the package must be held back.
 9. Run `npm audit` and report remaining vulnerabilities.
-10. If `package.json` dependencies changed (any `dependencies`/`devDependencies` version bump), bump the package's patch version with `npm version patch --no-git-tag-version` (updates `package.json` and `package-lock.json` without committing or tagging). Skip if nothing changed.
-11. Summarize: packages and actions updated (old → new, flag major bumps), Node version change, new package version, anything held back and why, and the audit result. Do not commit unless asked.
+10. If `package.json` dependencies changed (any `dependencies`/`devDependencies` version bump), update `CHANGELOG.md` (Keep a Changelog format, entries are bullets like `* Updated dependencies ...`). Skip if nothing changed.
+    - If `## [Unreleased]` is empty: bump the patch version with `npm version patch --no-git-tag-version` (updates `package.json` and `package-lock.json` without committing or tagging) and add a new `## [X.Y.Z] - YYYY-MM-DD` section for that version (today's date), directly below `## [Unreleased]`, containing the entry.
+    - If `## [Unreleased]` already has content: do **not** bump the version; add an additional entry to the `## [Unreleased]` section.
+11. Summarize: packages and actions updated (old → new, flag major bumps), Node version change, new package version (if bumped), changelog entry, anything held back and why, and the audit result. Do not commit unless asked.

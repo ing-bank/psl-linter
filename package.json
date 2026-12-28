@@ -45,7 +45,7 @@
     "@profile-psl/psl-parser": "0.1.0",
     "commander": "^15.1.0",
     "fs-extra": "^11.4.1",
-    "minimatch": "^10.2.6"
+    "minimatch": "^11.0.28"
   },
   "devDependencies": {
     "@eslint/js": "^9.24.0",
