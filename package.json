@@ -39,7 +39,8 @@
     "test": "node --test --no-warnings --import tsx test/*.test.ts",
     "generate-package-json": "node ./build-package-json.js",
     "copy-extra-files-dist": "cp README.md CHANGELOG.md LICENSE dist/",
-    "release": "npm run build && npm publish --access public dist/"
+    "release": "npm run build && npm publish --access public dist/",
+    "local-dev-setup": "npm link --no-save --package-lock=false ../psl-parser/dist && npm run build"
   },
   "dependencies": {
     "@profile-psl/psl-parser": "0.1.0",
